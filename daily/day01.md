@@ -13,9 +13,9 @@ An AI agent uses an LLM to understand a task, then uses tools and takes several 
 
 | Layer | In my words | Example 1 | Example 2 |
 |---|---|---|---|
-| AI | (write your own) | Chess program with rules | Lift scheduling |
+| AI | Machines doing tasks that need smart behaviour | Chess program with rules | Lift scheduling |
 | ML | Trained on data to predict | Spam filter | Loan default prediction |
-| DL | (write your own) | Face unlock | Voice typing |
+| DL | ML using many-layered neural networks | Face unlock | Voice typing |
 | GenAI | Generates new content | ChatGPT / Claude | Image generator |
 
 ## Same question, different answers
