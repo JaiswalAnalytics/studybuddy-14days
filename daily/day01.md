@@ -22,4 +22,15 @@ An AI agent uses an LLM to understand a task, then uses tools and takes several 
 One chatbot gave a numbered list with a job-search example, and the other gave plain lines that described the loop of act, check and repeat. The core idea matched, but wording, format and examples differed, because models sample from likely tokens rather than always picking the same one.
 
 ## Hallucination test
-I tried to make a chatbot hallucinate with a fake research paper and a fake DAX function. It refused both times, which shows models are better at this than they used to be. Hallucinations are harder to trigger with obvious fakes and more likely with obscure local facts, exact numbers and made-up citations. This is why StudyBuddy will answer from my own notes and say "I don't know" when they don't cover a question.
+I tried to make Gemini hallucinate in four ways:
+
+| Test | Result |
+|---|---|
+| A research paper I made up | Said it couldn't find it and didn't invent a summary |
+| A DAX function I made up (SMARTROLLING) | Said it doesn't exist and showed real rolling-average patterns |
+| The principal of my school | Gave the correct name |
+| The principal of a school that closed long ago | Said it couldn't find any information |
+
+I expected the closed school to be where it started guessing, but it said it didn't know. Chatbots are better at this than I assumed, so the bigger risks are probably invented numbers, details and links.
+
+For StudyBuddy, this is the behaviour I want on Day 11: answer from my notes, and say "I don't know" when they don't cover the question.
