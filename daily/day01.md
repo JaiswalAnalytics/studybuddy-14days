@@ -22,4 +22,4 @@ An AI agent uses an LLM to understand a task, then uses tools and takes several 
 One chatbot gave a numbered list with a job-search example, and the other gave plain lines that described the loop of act, check and repeat. The core idea matched, but wording, format and examples differed, because models sample from likely tokens rather than always picking the same one.
 
 ## Hallucination I caught
-(still to do)
+I tried to make a chatbot hallucinate with a fake research paper and a fake DAX function. It refused both times, which shows models are better at this than they used to be. Hallucinations are harder to trigger with obvious fakes and more likely with obscure local facts, exact numbers and made-up citations. This is why StudyBuddy will answer from my own notes and say "I don't know" when they don't cover a question.
