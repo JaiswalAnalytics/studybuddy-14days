@@ -2,6 +2,7 @@
 # Day 1: What is an AI agent?
 
 ![Day 1 challenge card](day01-card.png)
+
 *Challenge card by Indian Data Club and Codebasics.*
 
 ## My definition
