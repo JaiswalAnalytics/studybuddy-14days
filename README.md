@@ -1,18 +1,102 @@
-# StudyBuddy
+<div align="center">
 
-An AI interview-preparation assistant for Data & BI Analyst roles, built during the **14 Days of AI Agents** challenge by Indian Data Club and Codebasics (#14DaysOfAIAgents).
+# 🎓 StudyBuddy
 
-## What StudyBuddy will become
-- Explain SQL, Power BI and Python concepts at my level
-- Create flashcards and mock interview questions
-- Remember our practice chat
-- Answer from my own study notes, with sources
-- Later: an AI agent that scouts remote job postings and ranks them against my skills
+### An AI interview-prep assistant for Data & BI Analyst roles
 
-## Tech
-Python (LangChain, Streamlit) first, then a RAG agent in n8n using NVIDIA NIMs.
+*Built in public during the **14 Days of AI Agents** challenge by Indian Data Club × Codebasics*
 
-## Progress
-| Day | Topic | Notes |
+![Challenge](https://img.shields.io/badge/Challenge-14%20Days%20of%20AI%20Agents-84cc16?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Day%201%20of%2014-blue?style=for-the-badge)
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![LangChain](https://img.shields.io/badge/LangChain-🦜-1C3C3C?style=for-the-badge)
+![n8n](https://img.shields.io/badge/n8n-Workflows-EA4B71?style=for-the-badge)
+
+`#14DaysOfAIAgents`
+
+</div>
+
+---
+
+## 🎯 Why I'm building this
+
+I'm a data analyst preparing for interviews. I want one assistant that quizzes me on SQL, Power BI and Python, practises my own project stories with me, and eventually helps me find remote roles that fit my skills.
+
+## ✨ What StudyBuddy will do
+
+| Feature | Description | Day |
 |---|---|---|
-| 1 | What is an AI agent? | [day01.md](daily/day01.md) |
+| 💡 Explain | Explains any concept at my level and turns it into revision points | 4 |
+| 🗂️ Flashcards and quizzes | Makes mock interview questions as clean, structured data | 5 |
+| 💬 Remembers | Keeps context across a practice chat | 6 |
+| 🌐 Web app | Runs in the browser with Streamlit | 7 |
+| 📄 Reads my notes | Loads and summarises my own study documents | 8 |
+| 🔍 Finds by meaning | Embeddings and vector search over my notes | 9–10 |
+| 📚 Answers with sources | RAG chatbot that cites the page and says "I don't know" when unsure | 11 |
+| 🤖 AI agent | Autonomous n8n agent with memory and tools | 12–13 |
+| 🚀 Production RAG | Persistent vector DB and NVIDIA NIM models | 14 |
+| 🧭 Job scout (stretch) | Agent that finds remote roles and ranks them against my skills | 13+ |
+
+## 🧠 How it grows
+
+```mermaid
+flowchart LR
+    A[Day 1-3<br/>Foundations] --> B[Day 4-7<br/>Chains, memory, web app]
+    B --> C[Day 8-11<br/>RAG over my notes]
+    C --> D[Day 12-14<br/>n8n agents and NVIDIA NIMs]
+    D --> E[Stretch<br/>Remote job scout]
+```
+
+## 📅 Progress tracker
+
+| Day | Topic | Status | Notes |
+|---|---|---|---|
+| 1 | What is an AI agent? AI vs ML vs DL vs GenAI | ✅ Done | [day01.md](daily/day01.md) |
+| 2 | Setup and first LLM call | ⬜ | |
+| 3 | Open and closed models | ⬜ | |
+| 4 | Prompt templates and chains | ⬜ | |
+| 5 | Structured output | ⬜ | |
+| 6 | A chatbot that remembers | ⬜ | |
+| 7 | Mini project: StudyBuddy v0.1 | ⬜ | |
+| 8 | Load and summarise documents | ⬜ | |
+| 9 | Splitting and embeddings | ⬜ | |
+| 10 | Vector stores and retrievers | ⬜ | |
+| 11 | RAG chatbot with sources | ⬜ | |
+| 12 | Intro to n8n | ⬜ | |
+| 13 | First AI agent in n8n | ⬜ | |
+| 14 | Production RAG with NVIDIA NIMs | ⬜ | |
+
+## 🗂️ Repo structure
+
+```
+studybuddy-14days/
+├── studybuddy/      core Python code (added day by day)
+├── n8n/             exported n8n workflows (Days 12-14)
+├── data/            public documents used for RAG
+├── daily/           one learning note per day
+├── app.py           Streamlit app (Day 7)
+└── README.md
+```
+
+## 🛠️ Tech stack
+
+Python · LangChain · Groq / Ollama · Streamlit · Chroma · n8n · Qdrant · NVIDIA NIM
+
+## 🔐 A note on safety
+
+No API keys are committed to this repo. Keys live in a local `.env` file that is git-ignored, and only `.env.example` (key names, no values) is shared.
+
+## 👤 About me
+
+**Shubham Jaiswal**: Data & BI Analyst (SQL, Power BI, Python, Snowflake)
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat&logo=linkedin)](https://www.linkedin.com/in/myselfshubhamjaiswal)
+[![GitHub](https://img.shields.io/badge/GitHub-JaiswalAnalytics-181717?style=flat&logo=github)](https://github.com/JaiswalAnalytics)
+
+---
+
+<div align="center">
+
+*Learning in public, one day at a time. ⭐ Star the repo to follow along.*
+
+</div>
