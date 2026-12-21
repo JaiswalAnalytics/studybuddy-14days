@@ -19,7 +19,7 @@ An AI agent uses an LLM to understand a task, then uses tools and takes several 
 | GenAI | Generates new content | ChatGPT / Claude | Image generator |
 
 ## Same question, different answers
-(one line on how the two chatbot answers differed)
+One chatbot gave a numbered list with a job-search example, and the other gave plain lines that described the loop of act, check and repeat. The core idea matched, but wording, format and examples differed, because models sample from likely tokens rather than always picking the same one.
 
 ## Hallucination I caught
 (still to do)
