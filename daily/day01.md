@@ -7,6 +7,7 @@
 
 ## My definition
 An AI agent uses an LLM to understand a task, then uses tools and takes several steps to get it done. A chatbot only replies, while an agent acts.
+
 **Two ideas from a comment on my post:** an agent is defined by *agency* (it chooses its own actions and next steps) and *autonomy* (how much it can do without a human stepping in).
 
 ## AI, ML, DL and GenAI
