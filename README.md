@@ -52,7 +52,7 @@ flowchart LR
 | Day | Topic | Status | Notes |
 |---|---|---|---|
 | 1 | What is an AI agent? AI vs ML vs DL vs GenAI | ✅ Done | [day01.md](daily/day01.md) |
-| 2 | Setup and first LLM call | ⬜ | |
+| 2 | Setup and first LLM call | ✅ Done | [day02.md](daily/day02.md) |
 | 3 | Open and closed models | ⬜ | |
 | 4 | Prompt templates and chains | ⬜ | |
 | 5 | Structured output | ⬜ | |
