@@ -7,7 +7,7 @@
 *Built in public during the **14 Days of AI Agents** challenge by Indian Data Club × Codebasics*
 
 ![Challenge](https://img.shields.io/badge/Challenge-14%20Days%20of%20AI%20Agents-84cc16?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Day%201%20of%2014-blue?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Day%202%20of%2014-blue?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![LangChain](https://img.shields.io/badge/LangChain-🦜-1C3C3C?style=for-the-badge)
 ![n8n](https://img.shields.io/badge/n8n-Workflows-EA4B71?style=for-the-badge)
