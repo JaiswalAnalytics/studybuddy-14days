@@ -1,5 +1,9 @@
 # Day 2: Setup and my first LLM call
 
+![Day 2 challenge card](day02-card.png)
+
+*Challenge card by Indian Data Club and Codebasics.*
+
 ## What I set up
 A virtual environment, a Groq API key kept in `.env` (git-ignored), and LangChain.
 
