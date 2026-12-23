@@ -1,3 +1,7 @@
+![Day 3 challenge card](day03-card.png)
+
+*Challenge card by Indian Data Club and Codebasics.*
+
 # Day 3: Open and closed models
 
 ## Setup
