@@ -1,8 +1,8 @@
+# Day 3: Open and closed models
+
 ![Day 3 challenge card](day03-card.png)
 
 *Challenge card by Indian Data Club and Codebasics.*
-
-# Day 3: Open and closed models
 
 ## Setup
 Groq `gpt-oss-120b` and `gpt-oss-20b` in the cloud, and `llama3.2:1b` on my own laptop through Ollama (8 GB RAM, CPU only). Ollama and its models live on D: because my C: drive was nearly full.
