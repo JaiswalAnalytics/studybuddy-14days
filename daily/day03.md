@@ -35,3 +35,9 @@ Full answers are in [day03_results.md](day03_results.md).
 
 ## Project task
 `get_llm()` now reads `LLM_PROVIDER` from `.env` and returns Groq or Ollama. Changing one setting switches the model.
+
+
+## Open vs closed, and cost
+- **Open-weight models** (Llama, Gemma, Mistral, and the gpt-oss models I used on Groq): the weights are public, so I can download and run one myself, as I did with `llama3.2:1b`. I can keep my data on my own machine, but I need the hardware and disk space.
+- **Closed models** (GPT, Gemini, Claude): I can only reach them through the company's app or API. They are often stronger, but I send my text to someone else's servers and follow their pricing and limits.
+- **Cost for me today:** both Groq models were on a free tier, so the price was zero, but the free tier has rate limits. The local model has no usage fee, but it cost me disk space and time, with answers 6-10x slower on my CPU. Paid rates change, so I would check Groq's pricing page before relying on it.
