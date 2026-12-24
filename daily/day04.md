@@ -1,5 +1,9 @@
 # Day 4: Prompt templates and my first chain
 
+![Day 4 challenge card](day04-card.png)
+
+*Challenge card by Indian Data Club and Codebasics.*
+
 ## What I built
 `studybuddy/chains.py` with two chains:
 - `explain_chain`: explains a topic at a chosen level (school, college or professional).
