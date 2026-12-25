@@ -6,7 +6,7 @@
 
 ## What I built
 - `studybuddy/schemas.py`: Pydantic models `Flashcard`, `FlashcardSet`, `QuizQuestion` and `QuizSet`, plus `check_question()`, which checks a quiz question in code.
-- `make_flashcards(topic)` and `make_quiz(topic)` in `chains.py`, using `with_structured_output()`.
+- `make_flashcards(topic)` and `make_quiz(topic)` in `chains.py`, using `with_structured_output()` in Groq's strict schema mode.`.
 - `daily/day05_test.py`: five flashcards, a checked three-question quiz, and a scored terminal quiz.
 - `daily/day05_extra.py`: tests of my checker and of shuffling.
 - `daily/day05_reliability.py`: runs flashcard and quiz generation 5 times and counts successes.
