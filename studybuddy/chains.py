@@ -1,3 +1,4 @@
+from studybuddy.schemas import FlashcardSet, QuizSet
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnableLambda
@@ -43,3 +44,35 @@ study_chain = (
     | llm
     | parser
 )
+
+
+
+# ---------- Day 5: structured output ----------
+
+card_prompt = ChatPromptTemplate.from_messages([
+    ("system",
+     "You are StudyBuddy, helping someone prepare for data analyst interviews. "
+     "Make {n} flashcards. Each question should be something an interviewer "
+     "might ask, and each answer one or two lines. Only include facts you are sure about."),
+    ("human", "Topic: {topic}"),
+])
+card_maker = card_prompt | llm.with_structured_output(FlashcardSet)
+
+
+def make_flashcards(topic: str, n: int = 5) -> FlashcardSet:
+    return card_maker.invoke({"topic": topic, "n": n})
+
+
+quiz_prompt = ChatPromptTemplate.from_messages([
+    ("system",
+     "You are StudyBuddy, helping someone prepare for data analyst interviews. "
+     "Make {n} multiple-choice questions. Each has exactly 4 options and one "
+     "correct answer. correct_index is the 0-based position of the correct option. "
+     "Vary the position of the correct answer. Only use facts you are sure about."),
+    ("human", "Topic: {topic}"),
+])
+quiz_maker = quiz_prompt | llm.with_structured_output(QuizSet)
+
+
+def make_quiz(topic: str, n: int = 3) -> QuizSet:
+    return quiz_maker.invoke({"topic": topic, "n": n})

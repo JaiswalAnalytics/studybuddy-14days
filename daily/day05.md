@@ -1,0 +1,33 @@
+# Day 5: Structured output
+
+![Day 5 challenge card](day05-card.png)
+
+*Challenge card by Indian Data Club and Codebasics.*
+
+## What I built
+- `studybuddy/schemas.py`: Pydantic models `Flashcard`, `FlashcardSet`, `QuizQuestion` and `QuizSet`, plus `check_question()`, which checks a quiz question in code.
+- `make_flashcards(topic)` and `make_quiz(topic)` in `chains.py`, using `with_structured_output()`.
+- `daily/day05_test.py`: five flashcards, a checked three-question quiz, and a scored terminal quiz.
+- `daily/day05_extra.py`: tests of my checker and of shuffling.
+
+## Results (topic: SQL joins)
+- The flashcards came back as five clean question and answer pairs. My code gets `.question` and `.answer` fields and never has to split text.
+- All generated quiz questions passed my checks (four options, correct index between 0 and 3, no duplicate options).
+- I ran the quiz twice. The first time I scored 3/3. The second time I scored 2/3: I picked FULL OUTER JOIN on a question that described a LEFT JOIN. The model's answer and explanation were right, so that miss was mine, and it showed me a join difference I should revise.
+- One flashcard said to avoid duplicate rows in a one-to-many join with `DISTINCT` or `GROUP BY`. That isn't wrong, but `DISTINCT` can hide a bad join, so I would explain it with more care in an interview.
+
+## When it failed
+Once, `make_flashcards` crashed with `Failed to parse tool call arguments as JSON`. The error showed what the model had produced: the fifth flashcard had a question but no answer, and the brackets didn't close, so the JSON couldn't be parsed. My code was fine, and the next run worked. A model can break the structure itself, not just the facts, so a real app has to expect that. I added `.with_retry(stop_after_attempt=3)` to both generators.
+
+## Extra test: does my checker work, and where do the answers land?
+I made a question on purpose with 3 options and `correct_index=7`. My checker reported both problems. Then I generated 10 questions twice, and none failed the check either time.
+
+The position of the correct answer varied between runs. Run 1: A=1, B=5, C=1, D=3. Run 2: A=3, B=3, C=2, D=2. So the first run's uneven spread was probably chance, not a habit of the model. Ten questions is too few to conclude anything.
+
+I added `shuffle_options()`, which moves the options around and updates `correct_index`. A test of 200 shuffles confirmed the right answer always stays attached to its text. Shuffling is random, not even: after shuffling run 2, the counts were A=1, B=4, C=0, D=5. For an even spread I added `place_answer()`, which moves the correct option to a chosen position. A quick test showed it puts the answer in each position from 0 to 3 and keeps the other options in order.
+
+## Structure is not truth
+A model can return perfectly shaped data with a wrong value inside. My checker catches wrong shapes, such as an index outside 0-3, but it can't tell whether an answer is correct. Facts still need checking against a reliable source.
+
+## Project task
+Added `schemas.py` and the two generators, `make_flashcards()` and `make_quiz()`, with a checker and two helper functions for the order of the options.
