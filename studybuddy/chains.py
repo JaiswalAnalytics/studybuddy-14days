@@ -56,7 +56,10 @@ card_prompt = ChatPromptTemplate.from_messages([
      "might ask, and each answer one or two lines. Only include facts you are sure about."),
     ("human", "Topic: {topic}"),
 ])
-card_maker = card_prompt | llm.with_structured_output(FlashcardSet)
+card_maker = (
+    card_prompt
+    | llm.with_structured_output(FlashcardSet, method="json_schema", strict=True)
+).with_retry(stop_after_attempt=3)
 
 
 def make_flashcards(topic: str, n: int = 5) -> FlashcardSet:
@@ -71,7 +74,10 @@ quiz_prompt = ChatPromptTemplate.from_messages([
      "Vary the position of the correct answer. Only use facts you are sure about."),
     ("human", "Topic: {topic}"),
 ])
-quiz_maker = quiz_prompt | llm.with_structured_output(QuizSet)
+quiz_maker = (
+    quiz_prompt
+    | llm.with_structured_output(QuizSet, method="json_schema", strict=True)
+).with_retry(stop_after_attempt=3)
 
 
 def make_quiz(topic: str, n: int = 3) -> QuizSet:
