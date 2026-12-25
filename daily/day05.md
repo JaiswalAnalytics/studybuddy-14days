@@ -19,9 +19,16 @@
 - One flashcard said to avoid duplicate rows in a one-to-many join with `DISTINCT` or `GROUP BY`. That isn't wrong, but `DISTINCT` can hide a bad join, so I would explain it with more care in an interview.
 
 ## When it failed
-Once, `make_flashcards` crashed with `Failed to parse tool call arguments as JSON`. The error showed what the model had produced: the fifth flashcard had a question but no answer, and the brackets didn't close, so the JSON couldn't be parsed. My code was fine, and the next run worked. A model can break the structure itself, not just the facts, so a real app has to expect that. I added `.with_retry(stop_after_attempt=3)` to both generators. 
+`make_flashcards` crashed twice, in two different ways.
 
-After switching, my next run worked, and then I ran generation 5 times in a row: 5 of 5 succeeded. That's only a small sample, and a run that succeeds on a retry still counts as OK, so I'd call it much more reliable, not proven. One quiz question was also ambiguous: it asked which join fills the missing side with NULLs, but LEFT and RIGHT JOIN do that too. The structure passed my checks, but the question was still weak.
+1. `Failed to parse tool call arguments as JSON`: the model wrote broken JSON, with a flashcard that had a question but no answer. I added `.with_retry(stop_after_attempt=3)` to both generators.
+2. After the retry was in, it failed again with `attempted to call tool 'flashcardSet' which was not in request.tools`. The model wrote the tool name with a lowercase f and split one card into two broken pieces.
+
+My code was fine both times. A retry helps with a one-off slip, but not with a method that fails often. By default, `with_structured_output()` makes the model write a tool call by hand. Groq also has a mode that constrains the output to my schema, so I switched to `method="json_schema", strict=True` (supported on `gpt-oss-20b`) and kept the retry as a safety net.
+
+After the switch, my next run worked. I then ran generation 5 times in a row and all 5 succeeded. That's a small sample, and a run that succeeds on a retry still counts as OK, so I'd call it much more reliable, not proven.
+
+One quiz question was also ambiguous: it asked which join fills the missing side with NULLs, but LEFT and RIGHT JOIN do that too. The structure passed my checks, but the question was still weak.
 
 ## Extra test: does my checker work, and where do the answers land?
 I made a question on purpose with 3 options and `correct_index=7`. My checker reported both problems. Then I generated 10 questions twice, and none failed the check either time.
