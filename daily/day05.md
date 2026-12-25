@@ -6,7 +6,7 @@
 
 ## What I built
 - `studybuddy/schemas.py`: Pydantic models `Flashcard`, `FlashcardSet`, `QuizQuestion` and `QuizSet`, plus `check_question()`, which checks a quiz question in code.
-- `make_flashcards(topic)` and `make_quiz(topic)` in `chains.py`, using `with_structured_output()` in Groq's strict schema mode.`.
+- `make_flashcards(topic)` and `make_quiz(topic)` in `chains.py`, using `with_structured_output()` in Groq's strict schema mode.
 - `daily/day05_test.py`: five flashcards, a checked three-question quiz, and a scored terminal quiz.
 - `daily/day05_extra.py`: tests of my checker and of shuffling.
 - `daily/day05_reliability.py`: runs flashcard and quiz generation 5 times and counts successes.
@@ -15,7 +15,7 @@
 ## Results (topic: SQL joins)
 - The flashcards came back as five clean question and answer pairs. My code gets `.question` and `.answer` fields and never has to split text.
 - All generated quiz questions passed my checks (four options, correct index between 0 and 3, no duplicate options).
-- I ran the quiz twice. The first time I scored 3/3. The second time I scored 2/3: I picked FULL OUTER JOIN on a question that described a LEFT JOIN. The model's answer and explanation were right, so that miss was mine, and it showed me a join difference I should revise.
+- I ran the quiz twice. The first time I scored 3/3. The second time I scored 2/3: I picked FULL OUTER JOIN on a question that described a LEFT JOIN. The model's answer and explanation were right, so that miss was mine, and it showed me a join difference I should revise. After fixing the structured output, I played the quiz a third time and scored 3/3.
 - One flashcard said to avoid duplicate rows in a one-to-many join with `DISTINCT` or `GROUP BY`. That isn't wrong, but `DISTINCT` can hide a bad join, so I would explain it with more care in an interview.
 
 ## When it failed
