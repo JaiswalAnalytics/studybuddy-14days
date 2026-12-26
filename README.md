@@ -7,7 +7,7 @@
 *Built in public during the **14 Days of AI Agents** challenge by Indian Data Club × Codebasics*
 
 ![Challenge](https://img.shields.io/badge/Challenge-14%20Days%20of%20AI%20Agents-84cc16?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Day%205%20of%2014-blue?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Day%206%20of%2014-blue?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![LangChain](https://img.shields.io/badge/LangChain-🦜-1C3C3C?style=for-the-badge)
 ![n8n](https://img.shields.io/badge/n8n-Workflows-EA4B71?style=for-the-badge)
@@ -56,7 +56,7 @@ flowchart LR
 | 3 | Open and closed models | ✅ Done | [day03.md](daily/day03.md) |
 | 4 | Prompt templates and chains | ✅ Done | [day04.md](daily/day04.md) |
 | 5 | Structured output | ✅ Done | [day05.md](daily/day05.md) |
-| 6 | A chatbot that remembers | ⬜ | |
+| 6 | A chatbot that remembers | ✅ Done | [day06.md](daily/day06.md) |
 | 7 | Mini project: StudyBuddy v0.1 | ⬜ | |
 | 8 | Load and summarise documents | ⬜ | |
 | 9 | Splitting and embeddings | ⬜ | |
