@@ -47,6 +47,12 @@ flowchart LR
     D --> E[Stretch<br/>Remote job scout]
 ```
 
+## 📸 Demo
+
+![StudyBuddy web app](daily/day07-app.png)
+
+Run it: `pip install -r requirements.txt`, add your key to `.env`, then `streamlit run app.py`
+
 ## 📅 Progress tracker
 
 | Day | Topic | Status | Notes |
@@ -57,7 +63,7 @@ flowchart LR
 | 4 | Prompt templates and chains | ✅ Done | [day04.md](daily/day04.md) |
 | 5 | Structured output | ✅ Done | [day05.md](daily/day05.md) |
 | 6 | A chatbot that remembers | ✅ Done | [day06.md](daily/day06.md) |
-| 7 | Mini project: StudyBuddy v0.1 | ⬜ | |
+| 7 | Mini project: StudyBuddy v0.1 | ✅ Done | [day07.md](daily/day07.md) |
 | 8 | Load and summarise documents | ⬜ | |
 | 9 | Splitting and embeddings | ⬜ | |
 | 10 | Vector stores and retrievers | ⬜ | |
