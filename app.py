@@ -1,7 +1,8 @@
 import streamlit as st
 
-from studybuddy.chains import make_flashcards, study_chain
+from studybuddy.chains import make_flashcards, study_chain, summarise_map_reduce
 from studybuddy.chat import chat, new_history
+from studybuddy.loaders import load_all
 
 st.set_page_config(page_title="StudyBuddy", page_icon="🎓")
 
@@ -18,6 +19,7 @@ with st.sidebar:
     level = st.selectbox("Level", ["school", "college", "professional"], index=1)
     explain = st.button("Explain", use_container_width=True)
     flashcards = st.button("Flashcards", use_container_width=True)
+    summarise = st.button("Summarise my notes", use_container_width=True)
     st.divider()
     if st.button("Clear everything", use_container_width=True):
         st.session_state.clear()
@@ -42,6 +44,18 @@ elif flashcards:
         st.session_state.result = ("cards", topic, cards)
     except Exception as error:
         st.error(f"Could not make flashcards. Try again. ({type(error).__name__})")
+
+if summarise:
+    try:
+        with st.spinner("Reading your notes..."):
+            st.session_state.notes = summarise_map_reduce(load_all("data"))
+    except Exception as error:
+        st.error(f"Could not summarise. Try again. ({type(error).__name__})")
+
+if "notes" in st.session_state:
+    st.subheader("Summary of my notes")
+    st.markdown(st.session_state.notes)
+    st.divider()
 
 if st.session_state.result:
     kind, name, data = st.session_state.result

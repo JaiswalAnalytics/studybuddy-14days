@@ -82,3 +82,26 @@ quiz_maker = (
 
 def make_quiz(topic: str, n: int = 3) -> QuizSet:
     return quiz_maker.invoke({"topic": topic, "n": n})
+
+
+
+
+
+    # ---------- Day 8: summaries ----------
+
+summary_prompt = ChatPromptTemplate.from_template(
+    "Summarise this for a data analyst preparing for interviews, in 5 short "
+    "bullets. Use only what is in the text.\n\n{text}"
+)
+summarise_chain = summary_prompt | llm | parser
+
+
+def summarise_stuff(docs, limit=8000):
+    text = "\n\n".join(d.page_content for d in docs)[:limit]
+    return summarise_chain.invoke({"text": text})
+
+
+def summarise_map_reduce(docs, limit=6000):
+    pages = [{"text": d.page_content[:limit]} for d in docs if d.page_content.strip()]
+    parts = summarise_chain.batch(pages, config={"max_concurrency": 2})
+    return summarise_chain.invoke({"text": "\n\n".join(parts)})

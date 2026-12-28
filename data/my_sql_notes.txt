@@ -1,0 +1,15 @@
+SQL joins and window functions - my notes
+
+INNER JOIN returns only the rows that match in both tables.
+LEFT JOIN returns all rows from the left table, with NULLs where the right has no match.
+RIGHT JOIN is the mirror of LEFT JOIN.
+FULL OUTER JOIN returns all rows from both tables, matched where possible.
+CROSS JOIN returns every combination of rows.
+A self join joins a table to itself, for example employees and their managers.
+
+A window function calculates across related rows without collapsing them.
+OVER() defines the window. PARTITION BY and ORDER BY inside it are optional.
+ROW_NUMBER gives each row a unique number.
+RANK leaves gaps after ties, DENSE_RANK does not.
+With ORDER BY, the default frame is RANGE, so tied rows are summed together.
+WHERE runs before window functions, so filter their results in a subquery.
