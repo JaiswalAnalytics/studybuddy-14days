@@ -7,7 +7,7 @@
 *Built in public during the **14 Days of AI Agents** challenge by Indian Data Club × Codebasics*
 
 ![Challenge](https://img.shields.io/badge/Challenge-14%20Days%20of%20AI%20Agents-84cc16?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Day%207%20of%2014-blue?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Day%208%20of%2014-blue?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![LangChain](https://img.shields.io/badge/LangChain-🦜-1C3C3C?style=for-the-badge)
 ![n8n](https://img.shields.io/badge/n8n-Workflows-EA4B71?style=for-the-badge)
@@ -64,7 +64,7 @@ Run it: `pip install -r requirements.txt`, add your key to `.env`, then `streaml
 | 5 | Structured output | ✅ Done | [day05.md](daily/day05.md) |
 | 6 | A chatbot that remembers | ✅ Done | [day06.md](daily/day06.md) |
 | 7 | Mini project: StudyBuddy v0.1 | ✅ Done | [day07.md](daily/day07.md) |
-| 8 | Load and summarise documents | ⬜ | |
+| 8 | Load and summarise documents | ✅ Done | [day08.md](daily/day08.md) |
 | 9 | Splitting and embeddings | ⬜ | |
 | 10 | Vector stores and retrievers | ⬜ | |
 | 11 | RAG chatbot with sources | ⬜ | |
