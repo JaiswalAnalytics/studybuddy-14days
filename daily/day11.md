@@ -7,6 +7,7 @@
 `studybuddy/rag.py` retrieves 4 chunks and answers only from them. This is StudyBuddy v0.2.
 
 ## Test: five answerable questions, two unanswerable
+![RAG answers](day11-rag-answers.png)
 The five answers were correct and cited the right source. Both outside questions got "I don't know from these notes."
 
 ## A bug I fixed
