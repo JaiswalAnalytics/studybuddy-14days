@@ -3,6 +3,7 @@ import streamlit as st
 from studybuddy.chains import make_flashcards, study_chain, summarise_map_reduce
 from studybuddy.chat import chat, new_history
 from studybuddy.loaders import load_all
+from studybuddy.rag import ask_notes
 
 st.set_page_config(page_title="StudyBuddy", page_icon="🎓")
 
@@ -68,6 +69,18 @@ if st.session_state.result:
             with st.expander(card.question):
                 st.write(card.answer)
     st.divider()
+
+st.subheader("Ask my notes")
+question = st.text_input("Question about my notes")
+if st.button("Ask") and question:
+    with st.spinner("Searching your notes..."):
+        st.session_state.rag = ask_notes(question)
+
+if "rag" in st.session_state:
+    answer, retrieved = st.session_state.rag
+    st.markdown(answer)
+    with st.expander("Retrieved passages' sources"):
+        st.write(retrieved)
 
 for message in st.session_state.shown:
     st.chat_message(message["role"]).markdown(message["content"])
