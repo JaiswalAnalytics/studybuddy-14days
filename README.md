@@ -7,7 +7,7 @@
 *Built in public during the **14 Days of AI Agents** challenge by Indian Data Club × Codebasics*
 
 ![Challenge](https://img.shields.io/badge/Challenge-14%20Days%20of%20AI%20Agents-84cc16?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Day%2012%20of%2014-blue?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Day%2013%20of%2014-blue?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![LangChain](https://img.shields.io/badge/LangChain-🦜-1C3C3C?style=for-the-badge)
 ![n8n](https://img.shields.io/badge/n8n-Workflows-EA4B71?style=for-the-badge)
@@ -69,7 +69,7 @@ Run it: `pip install -r requirements.txt`, add your key to `.env`, then `streaml
 | 10 | Vector stores and retrievers | ✅ Done | [day10.md](daily/day10.md) |
 | 11 | RAG chatbot with sources | ✅ Done | [day11.md](daily/day11.md) |
 | 12 | Intro to n8n | ✅ Done | [day12.md](daily/day12.md) |
-| 13 | First AI agent in n8n | ⬜ | |
+| 13 | First AI agent in n8n | ✅ Done | [day13.md](daily/day13.md) |
 | 14 | Production RAG with NVIDIA NIMs | ⬜ | |
 
 ## 🗂️ Repo structure
